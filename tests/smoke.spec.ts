@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openKnowledge, skipLoader, trackConsole } from "./helpers";
+import { openAreas, skipLoader, trackConsole } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await skipLoader(page);
@@ -14,7 +14,7 @@ test("home carrega com o conteúdo do autor e sem erros de console", async ({ pa
   await expect(page.locator(".agrvai-loader")).toHaveCount(0);
   await expect(page.locator("#heroTitle")).toBeVisible();
   await expect(page.locator("#characterCanvas")).toBeVisible();
-  await expect(page.locator("#about .lead")).toContainText("David Da Silva Sousa");
+  await expect(page.locator("#about")).toContainText("David Da Silva Sousa");
   await expect(page.locator("#topNavLinks a")).toHaveCount(4);
   await expect(page.locator('#topNavLinks a[href="areas-de-conhecimento.html"]')).toHaveCount(1);
   await expect(page.locator("#dock .dock__item")).toHaveCount(5);
@@ -61,15 +61,15 @@ test("título aparece na primeira tela em janela pequena", async ({ page }) => {
   await expect(page.locator("#characterCanvas")).toBeVisible();
 });
 
-test("base de conhecimento carrega com cinco mundos e HUD", async ({ page }) => {
+test("áreas de conhecimento carregam com cinco cartuchos", async ({ page }) => {
   const errors = trackConsole(page);
-  await openKnowledge(page);
+  await openAreas(page);
 
-  await expect(page.locator(".kn-world-card")).toHaveCount(5);
-  await expect(page.locator("[data-hud-level]")).toHaveText("01");
-  await expect(page.locator("[data-map-known]")).toHaveText("00");
-  await expect(page.locator("[data-map-review]")).toHaveText("04");
-  await expect(page.locator("#knGuide")).toBeVisible();
+  await expect(page.locator("#consoleTop a[data-subject]")).toHaveCount(5);
+  await expect(page.locator('#consoleTop a[data-subject="linguagens"]')).toHaveCount(1);
+  await expect(page.locator('#consoleTop a[data-subject="senai"]')).toHaveCount(1);
+  await expect(page.locator("#nivelTitle")).toBeVisible();
+  await expect(page.locator(".pellet-nav a")).toHaveCount(2);
 
   expect(errors).toEqual([]);
 });
@@ -91,52 +91,26 @@ test("sem overflow horizontal em 1920, 1440 e 390", async ({ page }) => {
     );
     expect(homeOverflow, `home @ ${size.width}`).toBeLessThanOrEqual(1);
 
-    await openKnowledge(page);
-    const knowledgeOverflow = await page.evaluate(
+    await openAreas(page);
+    const areasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
-    expect(knowledgeOverflow, `conhecimento @ ${size.width}`).toBeLessThanOrEqual(1);
+    expect(areasOverflow, `áreas @ ${size.width}`).toBeLessThanOrEqual(1);
   }
 
   expect(errors).toEqual([]);
 });
 
-test("loader aparece e pode ser pulado com ESC", async ({ page }) => {
+test("loader desativado entrega a home pronta para uso", async ({ page }) => {
   const errors = trackConsole(page);
   await page.addInitScript(() => localStorage.removeItem("agrvai-loader-skip"));
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".agrvai-loader")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.locator(".agrvai-loader")).toHaveCount(0, { timeout: 5000 });
+
+  await expect(page.locator(".agrvai-loader")).toHaveCount(0);
+  await expect(page.locator("#heroTitle")).toBeVisible();
   await expect
     .poll(() => page.evaluate(() => window.__agrvaiLoaderDone))
     .toBe(true);
-  expect(errors).toEqual([]);
-});
 
-test("loader libera o site e renderiza o personagem sem interação", async ({ page }) => {
-  const errors = trackConsole(page);
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.addInitScript(() => {
-    localStorage.removeItem("agrvai-loader-skip");
-    sessionStorage.removeItem("agrvai-booted");
-  });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-
-  await expect(page.locator("[data-loader-start]")).toBeVisible({ timeout: 10_000 });
-  await expect(page.locator(".agrvai-loader")).toHaveCount(0, { timeout: 3_000 });
-  await expect
-    .poll(() =>
-      page.locator("#characterCanvas").evaluate((canvas: HTMLCanvasElement) => {
-        const pixels = canvas.getContext("2d")?.getImageData(0, 0, canvas.width, canvas.height).data;
-        if (!pixels) return 0;
-        let painted = 0;
-        for (let i = 3; i < pixels.length; i += 4) {
-          if (pixels[i] > 0) painted += 1;
-        }
-        return painted;
-      })
-    )
-    .toBeGreaterThan(0);
   expect(errors).toEqual([]);
 });

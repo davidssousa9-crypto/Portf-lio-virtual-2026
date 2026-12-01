@@ -21,7 +21,7 @@ const THRESHOLDS = {
   seo: 0.9
 };
 
-const PAGES = ["/", "/conhecimento/"];
+const PAGES = ["/", "/areas-de-conhecimento.html"];
 
 function waitForServer(url, timeoutMs = 60_000) {
   const started = Date.now();
@@ -103,7 +103,10 @@ try {
     await waitForServer(`${BASE}/`);
   }
   for (const path of PAGES) {
-    const slug = path === "/" ? "home" : path.replaceAll("/", "") || "home";
+    const slug =
+      path === "/"
+        ? "home"
+        : path.replace(/^\//, "").replace(/[^a-z0-9]+/gi, "-").replace(/-$/, "") || "home";
     const result = await runLighthouse(`${BASE}${path}`, join(OUT_DIR, `lighthouse-${slug}.json`));
     const scores = Object.fromEntries(
       Object.entries(result.categories).map(([key, category]) => [key, category.score])

@@ -132,7 +132,7 @@ export const CONFIG = {
     lines: ["Portfólio virtual", "2026"],
     subtitleLines: [
       "Bem vindo ao meu portfólio",
-      "Aqui você encontrará todas minhas atividades ao longo do ano de 2026, aproveite a exper"
+      "Aqui você encontrará todas minhas atividades ao longo do ano de 2026, aproveite a experiências"
     ],
     modes: [
       { id: "developer", label: "Modo Desenvolvedor", cardLabel: "DESENVOLVEDOR" },
@@ -234,7 +234,7 @@ export const CONFIG = {
     about: {
       kicker: "NÍVEL 02 / CRIADOR",
       title: "Identificação pessoal",
-      lead: "Nome: David Da Silva Sousa\nFiliação: Denise Gomes Da Silva Luz\nMayke Montiel Santos Luz\nIdade: 18 anos\nTelefone: +55 (89) 9419-5831\nEndereço: Rua Cristo Rei\nBairro: São José\nOrientadora: Wallace\nSérie: 3º Série EMI",
+      lead: "David Da Silva Sousa — ficha de registro do jogador: identificação, contato e vínculo escolar.",
       body: ""
     },
     pixels: {

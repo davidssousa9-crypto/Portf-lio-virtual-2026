@@ -8,6 +8,44 @@
   <title>Currículo • David Da Silva Sousa</title>
   <link rel="stylesheet" href="./areas/atividades.css">
   <style>
+    .resume-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(220px, .75fr);
+      align-items: start;
+      gap: 30px;
+    }
+
+    .resume-main,
+    .resume-aside {
+      display: grid;
+      gap: 30px;
+    }
+
+    .resume-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .resume-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .resume-meta span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--lime);
+    }
+
     .resume-tags,
     .resume-projects {
       display: grid;
@@ -46,12 +84,152 @@
       color: var(--muted);
     }
 
+    .resume-project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .resume-project-meta span {
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      color: var(--lime);
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      text-transform: uppercase;
+    }
+
+    .resume-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .resume-list li {
+      position: relative;
+      padding-left: 18px;
+      color: #c4c4c4;
+    }
+
+    .resume-list li::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--lime);
+      font-family: var(--font-pixel);
+      font-size: 10px;
+    }
+
+    .resume-card {
+      display: grid;
+      gap: 8px;
+    }
+
+    .resume-card strong {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 18px;
+    }
+
+    .resume-card small {
+      color: var(--lime);
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      text-transform: uppercase;
+    }
+
+    .resume-card p {
+      color: var(--muted);
+    }
+
     .resume-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
       margin-top: 30px;
+    }
+
+    @media (max-width: 820px) {
+      .resume-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      body {
+        background: #fff;
+        color: #111;
+        font-size: 11pt;
+      }
+
+      .activity-topbar,
+      .resume-actions {
+        display: none;
+      }
+
+      .atividades {
+        width: 100%;
+        padding: 0;
+      }
+
+      .page-hero {
+        margin-bottom: 24px;
+      }
+
+      .subject-name {
+        color: #111;
+        font-size: 32pt;
+      }
+
+      .resume-layout,
+      .resume-main,
+      .resume-aside {
+        gap: 12px;
+      }
+
+      .eixo-container,
+      .resume-tags li,
+      .resume-project {
+        border-color: #bbb;
+        background: #fff;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .eixo-heading {
+        border-bottom-color: #bbb;
+      }
+
+      .eixo-heading h2,
+      .resume-card strong,
+      .resume-project h3 {
+        color: #111;
+      }
+
+      .resume-list li,
+      .resume-project p,
+      .resume-card p,
+      .hero-sub,
+      .resume-meta {
+        color: #333;
+      }
+
+      .eixo-index,
+      .resume-card small,
+      .resume-list li::before,
+      .resume-project-meta span,
+      .resume-tags li {
+        color: #111;
+      }
     }
   </style>
 </head>
@@ -66,69 +244,143 @@
     <header class="page-hero">
       <p class="activity-kicker"><span class="activity-kicker__dot" aria-hidden="true"></span>CURRÍCULO · 2026</p>
       <h1 class="subject-name">David Da Silva Sousa</h1>
-      <p class="hero-sub">Estudante da 3ª série do Ensino Médio Integrado (EMI) · SESI-SENAI</p>
+      <p class="hero-sub">Estudante de desenvolvimento front-end · Ensino Médio Integrado e curso técnico em Informática para Internet</p>
+      <div class="resume-meta" aria-label="Informações de localização e disponibilidade">
+        <span>Picos · Piauí</span>
+        <span>Disponível para estágio</span>
+      </div>
     </header>
 
-    <div class="center">
-      <section class="eixo-container" aria-labelledby="resumeProfile">
-        <header class="eixo-heading">
-          <span class="eixo-index">PERFIL</span>
-          <h2 id="resumeProfile">Desenvolvimento front-end</h2>
-        </header>
-        <p>Estudante com interesse em interfaces digitais e experiências interativas. Reúne no portfólio projetos autorais de sistemas de UI, áudio generativo e ferramentas de design.</p>
-      </section>
+    <div class="resume-layout">
+      <div class="resume-main">
+        <section class="eixo-container" aria-labelledby="resumeProfile">
+          <header class="eixo-heading">
+            <span class="eixo-index">01 · PERFIL</span>
+            <h2 id="resumeProfile">Resumo profissional</h2>
+          </header>
+          <p>Estudante do último ano do Ensino Médio Integrado e do curso técnico em Informática para Internet pelo SENAI. Possui experiência prática no desenvolvimento de interfaces web responsivas, acessíveis e interativas. Interessado em transformar requisitos em experiências digitais organizadas, funcionais e visualmente consistentes.</p>
+        </section>
 
-      <section class="eixo-container" aria-labelledby="resumeEducation">
-        <header class="eixo-heading">
-          <span class="eixo-index">FORMAÇÃO</span>
-          <h2 id="resumeEducation">Formação</h2>
-        </header>
-        <p>3ª série do Ensino Médio Integrado (EMI) · SESI-SENAI</p>
-        <p>Picos · Piauí</p>
-      </section>
+        <section class="eixo-container" aria-labelledby="resumeObjective">
+          <header class="eixo-heading">
+            <span class="eixo-index">02 · OBJETIVO</span>
+            <h2 id="resumeObjective">Objetivo profissional</h2>
+          </header>
+          <p>Atuar como estagiário em desenvolvimento front-end ou áreas relacionadas à criação de interfaces digitais, contribuindo com o aprendizado de HTML, CSS, JavaScript e boas práticas de usabilidade.</p>
+        </section>
 
-      <section class="eixo-container" aria-labelledby="resumeSkills">
-        <header class="eixo-heading">
-          <span class="eixo-index">TECNOLOGIAS</span>
-          <h2 id="resumeSkills">Tecnologias e áreas</h2>
-        </header>
-        <ul class="resume-tags">
-          <li>HTML · CSS · JavaScript</li>
-          <li>Interfaces front-end</li>
-          <li>Sistemas de UI</li>
-          <li>Design tokens</li>
-          <li>Canvas e pixel art</li>
-          <li>Áudio Web generativo</li>
-        </ul>
-      </section>
+        <section class="eixo-container" aria-labelledby="resumeEducation">
+          <header class="eixo-heading">
+            <span class="eixo-index">03 · FORMAÇÃO</span>
+            <h2 id="resumeEducation">Formação</h2>
+          </header>
+          <div class="resume-card">
+            <strong>Ensino Médio Integrado + Curso Técnico</strong>
+            <small>SESI / SENAI · 2024 — 2026</small>
+            <p><b>SESI Wilma Catão Araújo:</b> 3ª série do Ensino Médio.</p>
+            <p><b>SENAI:</b> Técnico em Informática para Internet — último ano.</p>
+            <p>Picos · Piauí</p>
+          </div>
+        </section>
 
-      <section class="eixo-container" aria-labelledby="resumeProjects">
-        <header class="eixo-heading">
-          <span class="eixo-index">PORTFÓLIO</span>
-          <h2 id="resumeProjects">Projetos</h2>
-        </header>
-        <ul class="resume-projects">
-          <li class="resume-project">
-            <h3>Onde estou</h3>
-            <p>Interface de desktop em que cada janela funciona como um objeto interativo, com foco em teclado e sem dependências.</p>
-          </li>
-          <li class="resume-project">
-            <h3>Onde quero chegar</h3>
-            <p>Rádio generativa em que cada faixa cria sua própria capa em tempo real.</p>
-          </li>
-          <li class="resume-project">
-            <h3>Como chegarei lá</h3>
-            <p>Playground de design tokens que transforma decisões de espaçamento e cor em uma experiência interativa.</p>
-          </li>
-        </ul>
-      </section>
+        <section class="eixo-container" aria-labelledby="resumeProjects">
+          <header class="eixo-heading">
+            <span class="eixo-index">04 · EXPERIÊNCIA</span>
+            <h2 id="resumeProjects">Projetos</h2>
+          </header>
+          <ul class="resume-projects">
+            <li class="resume-project">
+              <h3>Portfólio interativo — Onde estou</h3>
+              <p>Desenvolvimento de uma interface de desktop com navegação por teclado, janelas interativas e conteúdo organizado em áreas de conhecimento.</p>
+              <div class="resume-project-meta" aria-label="Tecnologias utilizadas">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+            </li>
+            <li class="resume-project">
+              <h3>Rádio generativa — Onde quero chegar</h3>
+              <p>Projeto de plataforma digital com reprodução de áudio, estados visuais e geração dinâmica de capas conforme o conteúdo apresentado.</p>
+              <div class="resume-project-meta" aria-label="Tecnologias utilizadas">
+                <span>JavaScript</span><span>Web Audio</span><span>Canvas</span>
+              </div>
+            </li>
+            <li class="resume-project">
+              <h3>Playground de interface — Como chegarei lá</h3>
+              <p>Construção de ferramenta interativa para demonstração de decisões de cor, espaçamento, tipografia e composição de componentes.</p>
+              <div class="resume-project-meta" aria-label="Tecnologias utilizadas">
+                <span>HTML</span><span>CSS</span><span>Design UI</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="resume-aside" aria-label="Informações adicionais do currículo">
+        <section class="eixo-container" aria-labelledby="resumeSkills">
+          <header class="eixo-heading">
+            <span class="eixo-index">HARD SKILLS</span>
+            <h2 id="resumeSkills">Competências</h2>
+          </header>
+          <ul class="resume-tags">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>Interfaces responsivas</li>
+            <li>Acessibilidade web</li>
+            <li>Git / GitHub</li>
+          </ul>
+        </section>
+
+        <section class="eixo-container" aria-labelledby="resumeAreas">
+          <header class="eixo-heading">
+            <span class="eixo-index">CONHECIMENTO</span>
+            <h2 id="resumeAreas">Áreas técnicas</h2>
+          </header>
+          <ul class="resume-list">
+            <li>Desenvolvimento front-end</li>
+            <li>Sistemas de interface</li>
+            <li>Design responsivo</li>
+            <li>Pixel art e Canvas</li>
+            <li>Testes de interface</li>
+          </ul>
+        </section>
+
+        <section class="eixo-container" aria-labelledby="resumeSoftSkills">
+          <header class="eixo-heading">
+            <span class="eixo-index">SOFT SKILLS</span>
+            <h2 id="resumeSoftSkills">Qualidades</h2>
+          </header>
+          <ul class="resume-list">
+            <li>Aprendizagem rápida</li>
+            <li>Organização</li>
+            <li>Proatividade</li>
+            <li>Atendimento a detalhes</li>
+            <li>Responsabilidade</li>
+          </ul>
+        </section>
+
+        <section class="eixo-container" aria-labelledby="resumeLanguages">
+          <header class="eixo-heading">
+            <span class="eixo-index">IDIOMAS</span>
+            <h2 id="resumeLanguages">Idiomas</h2>
+          </header>
+          <div class="resume-card">
+            <strong>Português</strong>
+            <small>Língua nativa</small>
+          </div>
+        </section>
+      </aside>
     </div>
 
     <nav class="resume-actions" aria-label="Navegação do currículo">
       <a class="pixel-btn" href="./index.html#windows">Voltar ao portfólio</a>
+      <button class="pixel-btn" type="button" id="printResume">Imprimir / salvar PDF</button>
       <a class="pixel-btn pixel-btn--solid" href="./index.html#cta">Contato <span aria-hidden="true">▶</span></a>
     </nav>
   </main>
+
+  <script>
+    document.getElementById("printResume")?.addEventListener("click", () => window.print());
+  </script>
 </body>
 
 </html>

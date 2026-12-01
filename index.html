@@ -80,7 +80,7 @@
         </h1>
         <p class="hero__subtitle" id="heroSubtitle">
           <span class="hero__subline">Bem vindo ao meu portfólio</span>
-          <span class="hero__subline">Aqui você encontrará todas minhas atividades ao longo do ano de 2026, aproveite a exper</span>
+          <span class="hero__subline">Aqui você encontrará todas minhas atividades ao longo do ano de 2026, aproveite a experiências</span>
         </p>
 
         <div class="mode-switch" id="modeSwitch" role="group" aria-label="Selecione o modo do personagem">
@@ -99,49 +99,117 @@
     <!-- ============================== ABOUT ============================== -->
     <section class="section about" id="about" aria-labelledby="aboutTitle">
       <div class="wrap section-grid">
-        <div class="section-copy" data-reveal>
+        <div class="section-copy about__copy" data-reveal>
           <p class="kicker"><span class="kicker__dot"></span>NÍVEL 18 / CRIADOR</p>
           <h2 class="display" id="aboutTitle">Identificação pessoal</h2>
-          <p class="lead about-identity">Nome: David Da Silva Sousa
-Filiação: Denise Gomes Da Silva Luz
-Mayke Montiel Santos Luz
-Idade: 18 anos
-Telefone: +55 (89) 9419-5831
-Endereço: Rua Cristo Rei
-Bairro: São José
-Orientadora: Wallace
-Série: 3º Série EMI</p>
+          <p class="lead about-intro">David Da Silva Sousa — ficha de registro do jogador: identificação, contato e vínculo escolar.</p>
+
+          <dl class="player-file" aria-label="Dados de identificação pessoal">
+            <div class="player-file__cell player-file__cell--wide player-file__cell--name">
+              <dt>NOME</dt>
+              <dd>David Da Silva Sousa</dd>
+            </div>
+            <div class="player-file__cell player-file__cell--wide">
+              <dt>FILIAÇÃO</dt>
+              <dd>Denise Gomes Da Silva Luz<br>Mayke Montiel Santos Luz</dd>
+            </div>
+            <div class="player-file__cell">
+              <dt>IDADE</dt>
+              <dd>18 anos</dd>
+            </div>
+            <div class="player-file__cell">
+              <dt>SÉRIE</dt>
+              <dd>3º Série EMI</dd>
+            </div>
+            <div class="player-file__cell">
+              <dt>TELEFONE</dt>
+              <dd><a href="tel:+558994195831">+55 (89) 9419-5831</a></dd>
+            </div>
+            <div class="player-file__cell">
+              <dt>ORIENTADOR</dt>
+              <dd>Wallace</dd>
+            </div>
+            <div class="player-file__cell player-file__cell--wide">
+              <dt>ENDEREÇO</dt>
+              <dd>Rua Cristo Rei — Bairro São José</dd>
+            </div>
+          </dl>
+          <p class="player-file__meta">
+            <span><i aria-hidden="true"></i>REGISTRO ATIVO</span>
+            <span>ARQUIVO 01/13</span>
+            <span>2026</span>
+          </p>
         </div>
 
-        <div class="player-card" data-reveal style="--delay:120ms">
+        <article class="player-card" data-reveal style="--delay:120ms" aria-labelledby="playerCardName">
           <span class="player-card__corner player-card__corner--tl" aria-hidden="true"></span>
           <span class="player-card__corner player-card__corner--tr" aria-hidden="true"></span>
           <span class="player-card__corner player-card__corner--bl" aria-hidden="true"></span>
           <span class="player-card__corner player-card__corner--br" aria-hidden="true"></span>
           <span class="player-card__crest" aria-hidden="true">✦</span>
-          <div class="player-card__head">
-            <span class="player-card__label">IDENTIDADE / 01</span>
-            <span class="player-card__lvl">NÍV. 32</span>
+
+          <div class="player-card__bar">
+            <span class="player-card__controls" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="player-card__path">C:/PLAYER/IDENTITY_01</span>
+            <span class="player-card__slot">SLOT 01</span>
           </div>
-          <div class="player-card__portrait">
-            <div class="player-card__photo" id="personalPhoto" role="img" aria-label="Espaço reservado para foto pessoal">
-              <!-- <img src="./img/sua-foto.jpg" alt="Sua foto"> -->
-              <span class="player-card__photo-placeholder" aria-hidden="true">FOTO</span>
+
+          <div class="player-card__screen">
+            <div class="player-card__portrait">
+              <div class="player-card__photo" id="personalPhoto" role="img" aria-label="Espaço reservado para foto pessoal">
+                <!-- <img src="./img/sua-foto.jpg" alt="Sua foto"> -->
+                <span class="player-card__scanlines" aria-hidden="true"></span>
+                <svg class="player-card__avatar" viewBox="0 0 16 16" width="96" height="96" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+                  <g fill="currentColor">
+                    <rect x="6" y="1" width="4" height="1"/>
+                    <rect x="5" y="2" width="6" height="1"/>
+                    <rect x="4" y="3" width="8" height="4"/>
+                    <rect x="5" y="7" width="6" height="2"/>
+                    <rect x="3" y="9" width="10" height="4"/>
+                    <rect x="4" y="13" width="8" height="2"/>
+                  </g>
+                </svg>
+                <span class="player-card__photo-placeholder" aria-hidden="true">FOTO</span>
+                <span class="player-card__photo-tag" aria-hidden="true">SCAN_01</span>
+              </div>
+              <span class="player-card__lvl" aria-label="Nível 18"><span>LVL</span><b>18</b></span>
             </div>
+
             <div class="player-card__identity">
-              <strong>David Da Silva Sousa</strong>
-              <span>Desenvolvedor Front-end</span>
+              <span class="player-card__eyebrow">PLAYER ONE <span>/</span> ARQUIVO 01</span>
+              <strong id="playerCardName">David Da Silva Sousa</strong>
+              <span class="player-card__class">Desenvolvedor front-end</span>
+              <ul class="player-card__tags" aria-label="Vínculos">
+                <li>3º ANO EMI</li>
+                <li>TÉC. INFORMÁTICA</li>
+                <li>2026</li>
+              </ul>
+              <p class="player-card__status"><i class="player-card__led" aria-hidden="true"></i>STATUS: ATIVO</p>
             </div>
           </div>
+
           <dl class="player-card__stats">
-            <div><dt>CLASSE</dt><dd>FRONT-END</dd></div>
-            <div><dt>BASE</dt><dd id="playerBase">PICOS — PI</dd></div>
-            <div><dt>ARMA</dt><dd>HTML / CSS / JS</dd></div>
-            <div><dt>MODO</dt><dd class="lime" id="aboutMode">CRIATIVO</dd></div>
+            <div style="--stat-color: var(--lime)">
+              <dt><svg viewBox="0 0 12 12" width="11" height="11" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="2" y="8" width="2" height="2"/><rect x="4" y="6" width="2" height="4"/><rect x="6" y="4" width="2" height="6"/><rect x="8" y="2" width="2" height="8"/></g></svg>CLASSE</dt>
+              <dd>FRONT-END</dd>
+            </div>
+            <div style="--stat-color: var(--cyan)">
+              <dt><svg viewBox="0 0 12 12" width="11" height="11" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="4" y="1" width="4" height="2"/><rect x="3" y="3" width="6" height="3"/><rect x="4" y="6" width="4" height="1"/><rect x="5" y="7" width="2" height="2"/><rect x="5" y="9" width="2" height="1"/></g></svg>BASE</dt>
+              <dd id="playerBase">PICOS — PI</dd>
+            </div>
+            <div style="--stat-color: var(--gold)">
+              <dt><svg viewBox="0 0 12 12" width="11" height="11" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="5" y="1" width="2" height="6"/><rect x="3" y="7" width="6" height="2"/><rect x="5" y="9" width="2" height="2"/></g></svg>ARMA</dt>
+              <dd>HTML / CSS / JS</dd>
+            </div>
+            <div style="--stat-color: var(--magenta)">
+              <dt><svg viewBox="0 0 12 12" width="11" height="11" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="4" y="1" width="4" height="2"/><rect x="5" y="3" width="2" height="4"/><rect x="3" y="7" width="6" height="2"/><rect x="2" y="9" width="8" height="2"/></g></svg>MODO</dt>
+              <dd class="lime" id="aboutMode">CRIATIVO</dd>
+            </div>
           </dl>
-          <a class="pixel-btn pixel-btn--solid" href="#tetris">Jogar <span aria-hidden="true">▶</span></a>
-          <p class="player-card__foot">Sem save necessário. O progresso fica salvo localmente.</p>
-        </div>
+
+          <a class="pixel-btn pixel-btn--solid player-card__cta" href="#tetris">Jogar <span aria-hidden="true">▶</span></a>
+          <p class="player-card__foot"><span class="player-card__save" aria-hidden="true"></span>AUTO-SAVE ATIVO · PROGRESSO SALVO LOCALMENTE</p>
+        </article>
       </div>
     </section>
 
@@ -175,6 +243,11 @@ Incluir no portfólio escolar: perfil com visão de futuro, mapeamento de compet
         </header>
 
         <section class="ppe-hud" aria-label="Progresso do plano">
+          <div class="ppe-hud__bar" aria-hidden="true">
+            <span class="ppe-window-controls"><i></i><i></i><i></i></span>
+            <span class="ppe-hud__path">STATUS.SYS</span>
+            <span class="ppe-hud__sync"><i></i>SYNC.OK</span>
+          </div>
           <div class="ppe-hud__identity">
             <span class="ppe-level-badge"><span>LVL.</span><b id="ppeLevel">01</b></span>
             <span class="ppe-streak"><span class="ppe-flame" aria-hidden="true"></span><b id="ppeStreak">0</b><span>STREAK</span></span>
@@ -228,7 +301,7 @@ Incluir no portfólio escolar: perfil com visão de futuro, mapeamento de compet
             <div class="ppe-window-bar">
               <span class="ppe-window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="ppe-window-path">C:/PPE/STUDY_PLAN</span>
-              <span class="ppe-window-level">LVL 04</span>
+              <span class="ppe-window-level">WEEK 01</span>
             </div>
             <div class="ppe-schedule__scroll" role="region" aria-label="Tabela semanal. Deslize horizontalmente para ver todos os dias." tabindex="0">
               <table class="ppe-schedule__table" id="ppeScheduleTable" role="grid" aria-label="Horários e atividades semanais" aria-describedby="ppeKeyboardHint">
@@ -236,13 +309,23 @@ Incluir no portfólio escolar: perfil com visão de futuro, mapeamento de compet
                 <tbody id="ppeScheduleBody"></tbody>
               </table>
             </div>
-            <ul class="ppe-legend" aria-label="Legenda das atividades">
-              <li><span class="ppe-badge ppe-badge--activities">ATIVIDADES</span></li>
-              <li><span class="ppe-badge ppe-badge--training">SESI/SENAI</span></li>
-              <li><span class="ppe-badge ppe-badge--study">ESTUDOS</span></li>
-              <li><span class="ppe-badge ppe-badge--contraturno">CONTRATURNO</span></li>
-              <li><span class="ppe-badge ppe-badge--review">REVISÃO</span></li>
-            </ul>
+            <div class="ppe-schedule__footer">
+              <div class="ppe-legend-wrap">
+                <span class="ppe-legend__title">ITEM KEY</span>
+                <ul class="ppe-legend" aria-label="Legenda das atividades">
+                  <li><span class="ppe-badge ppe-badge--activities">ATIVIDADES</span></li>
+                  <li><span class="ppe-badge ppe-badge--training">SESI/SENAI</span></li>
+                  <li><span class="ppe-badge ppe-badge--study">ESTUDOS</span></li>
+                  <li><span class="ppe-badge ppe-badge--contraturno">CONTRATURNO</span></li>
+                  <li><span class="ppe-badge ppe-badge--review">REVISÃO</span></li>
+                </ul>
+              </div>
+              <div class="ppe-schedule__status" aria-hidden="true">
+                <span><i></i>AUTO-SAVE ON</span>
+                <span>ROTINA SEMANAL</span>
+                <span class="ppe-schedule__hint">SELECIONE UM BLOCO ▶</span>
+              </div>
+            </div>
           </div>
           <p class="ppe-sr-only" id="ppeKeyboardHint">Use as setas ou W A S D para mover. Enter ou espaço seleciona. Escape fecha o painel.</p>
           <div class="ppe-day-summary" id="ppeDaySummary" hidden aria-live="polite">
@@ -337,7 +420,7 @@ Incluir no portfólio escolar: perfil com visão de futuro, mapeamento de compet
         <div class="section-copy" data-reveal>
           <p class="kicker"><span class="kicker__dot"></span>NÍVEL 06 / SISTEMA</p>
           <h2 class="display" id="dnaTitle">História de vida</h2>
-          <p class="lead">Meu nome é David Da Silva Sousa tenho 17 anos e nasci na cidade de Picos Piauí, onde cresci e desenvolvi habilidades. Minha jornada estudantil começa lá no infantil na escola Frei Galvão, até chegar 2018 e eu me adentrar no SESI, desde então venho absorvendo conhecimentos , habilidades e talentos, minha meta é conseguir ter uma vida financeira estável e bem organizada.</p>
+          <p class="lead">Meu nome é David Da Silva Sousa tenho 18 anos e nasci na cidade de Picos Piauí, onde cresci e desenvolvi habilidades. Minha jornada estudantil começa lá no infantil na escola Frei Galvão, até chegar 2018 e eu me adentrar no SESI, desde então venho absorvendo conhecimentos , habilidades e talentos, minha meta é conseguir ter uma vida financeira estável e bem organizada.</p>
           <div class="dna__legend" aria-hidden="true">
             <span><i class="swatch swatch--lime"></i>LÓGICA</span>
             <span><i class="swatch swatch--cyan"></i>RITMO</span>
@@ -397,6 +480,7 @@ Incluir no portfólio escolar: perfil com visão de futuro, mapeamento de compet
           <div class="tetris__actions">
             <button class="pixel-btn pixel-btn--solid" id="tetrisNext" type="button">Próxima <span aria-hidden="true">▶</span></button>
             <a class="pixel-btn" href="./areas-de-conhecimento.html">Áreas de conhecimento <span aria-hidden="true">▶</span></a>
+            <a class="pixel-btn" href="#hero">Voltar ao início do portfólio <span aria-hidden="true">▲</span></a>
           </div>
           <p class="pixel-readout">LINHAS <span id="tetrisLines">000</span> · PEÇAS <span id="tetrisPieces">000</span></p>
         </div>

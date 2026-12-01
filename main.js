@@ -812,21 +812,6 @@ function startExperience() {
     topnav?.measure();
   });
 
-  /* Sections below the fold use content-visibility:auto. When one
-     renders for real, refresh the nav measurements and ScrollTrigger. */
-  if ("ResizeObserver" in window) {
-    let measureRaf = 0;
-    const observer = new ResizeObserver(() => {
-      window.cancelAnimationFrame(measureRaf);
-      measureRaf = window.requestAnimationFrame(() => {
-        pacnav?.measure();
-        topnav?.measure();
-        window.dispatchEvent(new CustomEvent("agrvai:layout-refresh"));
-      });
-    });
-    document.querySelectorAll("main .section").forEach((node) => observer.observe(node));
-  }
-
   /* shared character loop */
   ticker.add((now) => character?.update(now));
 

@@ -1,5 +1,27 @@
 import { defineConfig } from "vite";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+
+/* Only bundle pages that exist: the author may add or remove a page
+   without breaking `npm run build` for everyone else. */
+const PAGES = {
+  main: "index.html",
+  areas: "areas-de-conhecimento.html",
+  linguagens: "areas/linguagens/index.html",
+  natureza: "areas/natureza/index.html",
+  matematica: "areas/matematica/index.html",
+  humanas: "areas/humanas/index.html",
+  senai: "areas/senai/index.html",
+  curriculo: "curriculo.html",
+  anexos: "anexos.html",
+  ppe: "ppe.html"
+};
+
+const input = Object.fromEntries(
+  Object.entries(PAGES)
+    .filter(([, file]) => existsSync(resolve(process.cwd(), file)))
+    .map(([name, file]) => [name, resolve(process.cwd(), file)])
+);
 
 export default defineConfig({
   appType: "mpa",
@@ -15,19 +37,6 @@ export default defineConfig({
   },
   build: {
     target: "es2020",
-    rollupOptions: {
-      input: {
-        main: resolve(process.cwd(), "index.html"),
-        areas: resolve(process.cwd(), "areas-de-conhecimento.html"),
-        linguagens: resolve(process.cwd(), "areas/linguagens/index.html"),
-        natureza: resolve(process.cwd(), "areas/natureza/index.html"),
-        matematica: resolve(process.cwd(), "areas/matematica/index.html"),
-        humanas: resolve(process.cwd(), "areas/humanas/index.html"),
-        senai: resolve(process.cwd(), "areas/senai/index.html"),
-        curriculo: resolve(process.cwd(), "curriculo.html"),
-        anexos: resolve(process.cwd(), "anexos.html"),
-        ppe: resolve(process.cwd(), "ppe.html")
-      }
-    }
+    rollupOptions: { input }
   }
 });

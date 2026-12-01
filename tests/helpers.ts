@@ -1,26 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
-
-export type WorldQuestion = {
-  id: string;
-  question: string;
-  options: string[];
-  answer: number;
-};
-
-export type World = {
-  id: string;
-  name: string;
-  questions: WorldQuestion[];
-  flashcards: { id: string; front: string; back: string; revisar?: boolean }[];
-};
-
-export function loadWorld(id: string): World {
-  return JSON.parse(
-    readFileSync(join(process.cwd(), "knowledge", "content", `${id}.json`), "utf8")
-  ) as World;
-}
 
 export function trackConsole(page: Page): string[] {
   const errors: string[] = [];
@@ -40,18 +19,13 @@ export async function skipLoader(page: Page): Promise<void> {
       localStorage.removeItem("agrvai-knowledge-v1");
       localStorage.removeItem("agrvai-arcade-v1");
       localStorage.removeItem("agrvai-sound-enabled");
+      localStorage.removeItem("agrvai-ppe-game-v1");
+      localStorage.removeItem("ppe-materias-v1");
     }
   });
 }
 
-export async function openKnowledge(page: Page, hash = ""): Promise<void> {
-  await page.goto(`/conhecimento/${hash}`, { waitUntil: "networkidle" });
-  await page.waitForSelector("body.is-ready", { timeout: 10_000 });
-}
-
-export function questionFor(world: World, text: string | null): WorldQuestion {
-  const clean = (text || "").trim();
-  const found = world.questions.find((question) => question.question === clean);
-  if (!found) throw new Error(`Question not found: ${clean.slice(0, 80)}`);
-  return found;
+export async function openAreas(page: Page): Promise<void> {
+  await page.goto("/areas-de-conhecimento.html", { waitUntil: "networkidle" });
+  await expect(page.locator("#consoleTop a[data-subject]")).toHaveCount(5);
 }

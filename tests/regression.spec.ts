@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openKnowledge, skipLoader, trackConsole } from "./helpers";
+import { openAreas, skipLoader, trackConsole } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await skipLoader(page);
@@ -176,6 +176,7 @@ test("menu e ícone de conhecimento levam à página de áreas de conhecimento",
   await expect(page).toHaveURL(/\/areas-de-conhecimento\.html$/);
   await expect(page.locator("#consoleTop a[data-subject]")).toHaveCount(5);
 
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/", { waitUntil: "networkidle" });
   await page.locator('#topNavLinks a[href="areas-de-conhecimento.html"]').click();
   await expect(page).toHaveURL(/\/areas-de-conhecimento\.html$/);
@@ -191,19 +192,19 @@ test("menu e ícone de conhecimento levam à página de áreas de conhecimento",
   expect(errors).toEqual([]);
 });
 
-test("conhecimento mantém layout em 1920 e 390", async ({ page }) => {
+test("áreas de conhecimento mantêm layout em 1920 e 390", async ({ page }) => {
   const errors = trackConsole(page);
   for (const size of [
     { width: 1920, height: 1080 },
     { width: 390, height: 844 }
   ]) {
     await page.setViewportSize(size);
-    await openKnowledge(page);
+    await openAreas(page);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
-    expect(overflow, `conhecimento @ ${size.width}`).toBeLessThanOrEqual(1);
-    await expect(page.locator(".kn-world-card")).toHaveCount(5);
+    expect(overflow, `áreas @ ${size.width}`).toBeLessThanOrEqual(1);
+    await expect(page.locator("#consoleTop a[data-subject]")).toHaveCount(5);
   }
   expect(errors).toEqual([]);
 });

@@ -192,6 +192,23 @@
       margin-bottom: 28px;
     }
     .section-title { font-size: clamp(34px, 5vw, 58px); }
+    .section-heading__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      border: 1px solid var(--lime);
+      padding: 8px 12px;
+      background: var(--lime);
+      color: #111;
+      text-decoration: none;
+      font: 800 9px var(--font-ui);
+      text-transform: uppercase;
+    }
     .view-switch {
       display: inline-flex;
       border: 1px solid var(--border);
@@ -534,9 +551,12 @@
             <p class="kicker">Console 01 / cinco matérias</p>
             <h2 class="section-title" id="materiasTitle">Selecione um cartucho.</h2>
           </div>
-          <div class="view-switch" role="group" aria-label="Alternar visualização">
-            <button type="button" data-view="shelf" aria-pressed="true">Prateleira</button>
-            <button type="button" data-view="roster" aria-pressed="false">Grade</button>
+          <div class="section-heading__actions">
+            <a class="back-home" href="./index.html#hero">Voltar ao início do portfólio <span aria-hidden="true">▲</span></a>
+            <div class="view-switch" role="group" aria-label="Alternar visualização">
+              <button type="button" data-view="shelf" aria-pressed="true">Prateleira</button>
+              <button type="button" data-view="roster" aria-pressed="false">Grade</button>
+            </div>
           </div>
         </div>
         <div class="toolbar" role="search">

@@ -131,14 +131,19 @@ export function createPacNav({
     audio?.click?.();
     onNavigate?.(section, index);
     const behavior = reduced ? "auto" : "smooth";
-    if (index === 0) {
-      window.scrollTo({ top: 0, behavior });
-    } else {
-      window.scrollTo({
-        top: sectionTops[index] ?? node.offsetTop,
-        behavior
+    /* content-visibility:auto means the page can grow while scrolling;
+       re-measure before jumping so the target offset is real. */
+    measureSections();
+    const top = index === 0 ? 0 : sectionTops[index] ?? node.offsetTop;
+    if (!reduced) {
+      const event = new CustomEvent("agrvai:navigate", {
+        cancelable: true,
+        detail: { top, index, id: section.id }
       });
+      window.dispatchEvent(event);
+      if (event.defaultPrevented) return;
     }
+    window.scrollTo({ top, behavior });
   }
 
   function readMetrics() {

@@ -426,6 +426,13 @@ export function initPpeSchedule() {
         cell.appendChild(badge);
         if (block.isBoss) cell.appendChild(makeElement("small", "ppe-boss-tag", "WEEKLY BOSS"));
 
+        const reward = PPE_CONFIG.editablePlaceholders.xpByType[activity.type];
+        if (Number.isFinite(reward)) {
+          const xp = makeElement("small", "ppe-block-xp", `+${reward} XP`);
+          xp.setAttribute("aria-hidden", "true");
+          cell.appendChild(xp);
+        }
+
         const pellets = makeElement("span", "ppe-cell-pellets");
         pellets.setAttribute("aria-hidden", "true");
         for (let index = 0; index < 3; index += 1) {

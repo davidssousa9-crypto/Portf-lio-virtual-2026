@@ -236,7 +236,6 @@ export function initMotion({ config = {}, ticker = null, reducedMotion = false }
   /* ---------- Lenis ---------- */
   const lenis = new Lenis({
     lerp: 0.095,
-    /* debug */
     smoothWheel: true,
     wheelMultiplier: 1,
     touchMultiplier: 1.35,
@@ -411,26 +410,23 @@ export function initMotion({ config = {}, ticker = null, reducedMotion = false }
   window.addEventListener("pageshow", onPageShow);
   cleanups.push(() => window.removeEventListener("pageshow", onPageShow));
 
-  let refreshTimer = 0;
-  const onLayoutRefresh = () => {
-    window.clearTimeout(refreshTimer);
-    refreshTimer = window.setTimeout(() => {
-      lenis.resize();
-      ScrollTrigger.refresh();
-    }, 120);
-  };
-  window.addEventListener("agrvai:layout-refresh", onLayoutRefresh);
-  cleanups.push(() => {
-    window.clearTimeout(refreshTimer);
-    window.removeEventListener("agrvai:layout-refresh", onLayoutRefresh);
-  });
-
-  /* content-visibility changes the page height as sections render;
+  /* Late layout shifts (fonts, images) can change the page height;
      Lenis caches its scroll limit, so recompute it after boot. */
   const resizeAfterBoot = () => window.requestAnimationFrame(() => lenis.resize());
   resizeAfterBoot();
   window.addEventListener("load", resizeAfterBoot, { once: true });
   cleanups.push(() => window.removeEventListener("load", resizeAfterBoot));
+
+  /* Pac-Man nav asks Lenis for the jump so both stay in sync. */
+  const onNavigate = (event) => {
+    const top = Number(event.detail?.top);
+    if (!Number.isFinite(top)) return;
+    event.preventDefault();
+    lenis.resize();
+    lenis.scrollTo(top, { duration: 1.05 });
+  };
+  window.addEventListener("agrvai:navigate", onNavigate);
+  cleanups.push(() => window.removeEventListener("agrvai:navigate", onNavigate));
 
   enterWipe();
 
