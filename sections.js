@@ -1102,194 +1102,6 @@ export function initSections({
     cleanups.push(() => window.clearTimeout(flashTimer));
   }
 
-  /* ----------------------------------------------------------
-     pixel world map + live clock
-     ---------------------------------------------------------- */
-  function initWorld() {
-    const canvas = document.getElementById("worldCanvas");
-    const section = document.getElementById("world");
-    const clockEl = document.getElementById("localTime");
-    if (!canvas || !section) return;
-
-    const W = 960;
-    const H = 480;
-    const GW = 80;
-    const GH = 40;
-    const CELL = 12;
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext("2d");
-    ctx.imageSmoothingEnabled = false;
-
-    const polygons = [
-      [[8, 7], [16, 6], [24, 5], [29, 7], [26, 10], [24, 13], [22, 15], [21, 19], [19, 20], [17, 17], [16, 14], [13, 13], [10, 11], [7, 9]],
-      [[25, 2], [30, 2], [32, 5], [29, 7], [26, 5]],
-      [[19, 20], [22, 20], [23, 22], [21, 23], [19, 22]],
-      [[21, 22], [27, 22], [30, 26], [29, 31], [26, 35], [23, 33], [22, 28], [20, 25]],
-      [[36, 6], [44, 6], [46, 9], [43, 11], [39, 12], [35, 10], [34, 8]],
-      [[35, 13], [44, 13], [46, 17], [44, 22], [41, 26], [38, 29], [35, 27], [33, 22], [33, 17]],
-      [[45, 7], [58, 5], [68, 7], [72, 11], [69, 15], [63, 16], [60, 14], [57, 17], [53, 18], [51, 15], [48, 14], [46, 11]],
-      [[52, 15], [57, 15], [56, 19], [54, 21], [52, 18]],
-      [[61, 17], [67, 17], [68, 21], [64, 23], [61, 20]],
-      [[69, 11], [71, 11], [70, 14], [68, 13]],
-      [[63, 27], [72, 27], [74, 30], [70, 33], [65, 33], [62, 30]],
-      [[74, 31], [76, 31], [75, 34], [73, 33]],
-      [[34, 4], [36, 4], [36, 6], [34, 6]],
-      [[47, 27], [49, 27], [49, 30], [47, 29]]
-    ];
-
-    function inPoly(x, y, poly) {
-      let inside = false;
-      for (let i = 0, j = poly.length - 1; i < poly.length; j = i, i += 1) {
-        const xi = poly[i][0];
-        const yi = poly[i][1];
-        const xj = poly[j][0];
-        const yj = poly[j][1];
-        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
-          inside = !inside;
-        }
-      }
-      return inside;
-    }
-
-    function isLand(x, y) {
-      return polygons.some((poly) => inPoly(x + 0.5, y + 0.5, poly));
-    }
-
-    const mapCache = document.createElement("canvas");
-    mapCache.width = W;
-    mapCache.height = H;
-    const mapCtx = mapCache.getContext("2d");
-    mapCtx.imageSmoothingEnabled = false;
-    mapCtx.fillStyle = "#080A08";
-    mapCtx.fillRect(0, 0, W, H);
-
-    mapCtx.fillStyle = "rgba(237,237,237,0.035)";
-    for (let y = 12; y < H; y += 24) {
-      for (let x = 12; x < W; x += 24) mapCtx.fillRect(x, y, 1, 1);
-    }
-
-    const landColors = ["#1B2A22", "#20342A", "#243B2F", "#1A2720"];
-    for (let gy = 0; gy < GH; gy += 1) {
-      for (let gx = 0; gx < GW; gx += 1) {
-        if (!isLand(gx, gy)) continue;
-        const coast =
-          !isLand(gx - 1, gy) ||
-          !isLand(gx + 1, gy) ||
-          !isLand(gx, gy - 1) ||
-          !isLand(gx, gy + 1);
-        const h = hash(gx, gy);
-        const color = coast ? "#3A5A42" : landColors[Math.floor(h * landColors.length)];
-        mapCtx.fillStyle = color;
-        mapCtx.fillRect(gx * CELL + (coast ? 0 : 1), gy * CELL + (coast ? 0 : 1), coast ? CELL : CELL - 1, coast ? CELL : CELL - 1);
-        if (!coast && h > 0.92) {
-          mapCtx.fillStyle = "rgba(184,242,26,0.22)";
-          mapCtx.fillRect(gx * CELL + 4, gy * CELL + 4, 3, 3);
-        }
-      }
-    }
-
-    mapCtx.fillStyle = "rgba(30,200,232,0.08)";
-    mapCtx.fillRect(0, 20 * CELL, W, 1);
-    mapCtx.fillStyle = "rgba(237,237,237,0.08)";
-    for (let x = 0; x < W; x += 36) mapCtx.fillRect(x, 20 * CELL - 1, 18, 2);
-
-    const cities = [
-      { gx: 28.8, gy: 25.2, color: colors.lime, phase: 0, main: true },
-      { gx: 25.6, gy: 12.3, color: colors.cyan, phase: 1.1 },
-      { gx: 35.8, gy: 7.6, color: colors.magenta, phase: 2.2 },
-      { gx: 70.2, gy: 12.2, color: colors.yellow, phase: 3.3 },
-      { gx: 39.6, gy: 28.9, color: colors.orange, phase: 4.4 },
-      { gx: 71.6, gy: 31.4, color: colors.purple, phase: 5.5 }
-    ].map((city) => ({
-      ...city,
-      x: (city.gx / GW) * W,
-      y: (city.gy / GH) * H
-    }));
-
-    const state = watch(section);
-    const timeZone = config.world?.timeZone || config.location?.timeZone || "America/Fortaleza";
-    let lastClock = 0;
-    let clockFormatter = null;
-    try {
-      clockFormatter = new Intl.DateTimeFormat("en-GB", {
-        timeZone,
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-      });
-    } catch {
-      clockFormatter = null;
-    }
-
-    function updateClock(force = false) {
-      if (!clockEl) return;
-      const now = Date.now();
-      if (!force && now - lastClock < 1000) return;
-      lastClock = now;
-      clockEl.textContent = clockFormatter ? clockFormatter.format(new Date()) : new Date().toTimeString().slice(0, 5);
-    }
-
-    function dottedArc(a, b, height) {
-      ctx.fillStyle = "rgba(184,242,26,0.14)";
-      for (let i = 5; i < 36; i += 6) {
-        const f = i / 36;
-        const x = a.x + (b.x - a.x) * f;
-        const y = a.y + (b.y - a.y) * f - Math.sin(Math.PI * f) * height;
-        ctx.fillRect(Math.round(x), Math.round(y), 2, 2);
-      }
-    }
-
-    function draw(now) {
-      ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(mapCache, 0, 0);
-
-      const main = cities[0];
-      for (let i = 1; i < cities.length; i += 1) dottedArc(main, cities[i], 36 + i * 8);
-
-      for (const city of cities) {
-        const pulse = reduced ? 0.55 : (Math.sin(now / 540 + city.phase) + 1) / 2;
-        const size = 8 + pulse * 16;
-
-        ctx.globalAlpha = 0.22 + (1 - pulse) * 0.18;
-        ctx.fillStyle = city.color;
-        const half = Math.round(size / 2);
-        ctx.fillRect(Math.round(city.x) - half, Math.round(city.y) - half, size, 2);
-        ctx.fillRect(Math.round(city.x) - half, Math.round(city.y) + half - 2, size, 2);
-        ctx.fillRect(Math.round(city.x) - half, Math.round(city.y) - half, 2, size);
-        ctx.fillRect(Math.round(city.x) + half - 2, Math.round(city.y) - half, 2, size);
-        ctx.globalAlpha = 1;
-
-        ctx.fillStyle = city.color;
-        ctx.fillRect(Math.round(city.x) - 3, Math.round(city.y) - 3, 6, 6);
-        ctx.fillStyle = "rgba(255,255,255,0.65)";
-        ctx.fillRect(Math.round(city.x) - 1, Math.round(city.y) - 1, 2, 2);
-
-        if (city.main) {
-          ctx.fillStyle = "rgba(184,242,26,0.45)";
-          ctx.fillRect(Math.round(city.x) - 22, Math.round(city.y), 12, 1);
-          ctx.fillRect(Math.round(city.x) + 10, Math.round(city.y), 12, 1);
-          ctx.fillRect(Math.round(city.x), Math.round(city.y) - 22, 1, 12);
-          ctx.fillRect(Math.round(city.x), Math.round(city.y) + 10, 1, 12);
-        }
-      }
-
-      if (!reduced) {
-        const sweep = Math.floor((now / 80) % W);
-        ctx.fillStyle = "rgba(184,242,26,0.05)";
-        ctx.fillRect(sweep, 0, 1, H);
-      }
-    }
-
-    bus.add((now) => {
-      if (!state.visible) return;
-      draw(now);
-      updateClock();
-    });
-
-    updateClock(true);
-    draw(performance.now());
-  }
 
   /* ----------------------------------------------------------
      back to top
@@ -1303,6 +1115,97 @@ export function initSections({
     });
   }
 
+  function initEndSequence() {
+    const trigger = document.getElementById("endPortfolio");
+    const dialog = document.getElementById("endingDialog");
+    const closeButton = document.getElementById("closeEnding");
+    const hpValue = dialog?.querySelector("[data-boss-hp]");
+    if (!trigger || !dialog || !closeButton) return;
+
+    let timers = [];
+
+    const clearTimers = () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      timers = [];
+    };
+
+    const later = (fn, delay) => {
+      const id = window.setTimeout(fn, delay);
+      timers.push(id);
+      return id;
+    };
+
+    const resetScene = () => {
+      clearTimers();
+      dialog.classList.remove("is-fighting", "is-defeated", "is-victory");
+      if (hpValue) hpValue.textContent = "100";
+    };
+
+    const finish = () => {
+      clearTimers();
+      dialog.classList.add("is-fighting", "is-defeated", "is-victory");
+      if (hpValue) hpValue.textContent = "000";
+      audio?.success?.();
+      announce("Chefão derrotado. Parabéns! Você venceu um dos maiores chefões. Vá para a próxima fase.");
+      closeButton.focus({ preventScroll: true });
+    };
+
+    const play = () => {
+      if (reduced) {
+        finish();
+        return;
+      }
+      later(() => {
+        dialog.classList.add("is-fighting");
+        audio?.error?.();
+        announce("A escola virou o chefão final. A barra de vida está caindo.");
+      }, 420);
+      later(() => {
+        dialog.classList.add("is-defeated");
+        if (hpValue) hpValue.textContent = "000";
+      }, 1420);
+      later(() => {
+        dialog.classList.add("is-victory");
+        audio?.success?.();
+        announce("Chefão derrotado. Parabéns! Você venceu um dos maiores chefões. Vá para a próxima fase.");
+        closeButton.focus({ preventScroll: true });
+      }, 2060);
+    };
+
+    const open = () => {
+      if (dialog.open) return;
+      resetScene();
+      dialog.showModal();
+      announce("Cena final iniciada. O chefão é a escola.");
+      play();
+    };
+    const close = () => {
+      clearTimers();
+      if (dialog.open) dialog.close();
+    };
+    const onKeydown = (event) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+    };
+    const onClose = () => {
+      clearTimers();
+    };
+
+    trigger.addEventListener("click", open);
+    closeButton.addEventListener("click", close);
+    dialog.addEventListener("keydown", onKeydown);
+    dialog.addEventListener("close", onClose);
+    cleanups.push(() => {
+      trigger.removeEventListener("click", open);
+      closeButton.removeEventListener("click", close);
+      dialog.removeEventListener("keydown", onKeydown);
+      dialog.removeEventListener("close", onClose);
+      close();
+    });
+  }
+
   initPixelGrid();
   initBrain();
   initDna();
@@ -1310,8 +1213,8 @@ export function initSections({
   initSprites();
   initWindows();
   initTetris();
-  initWorld();
   initBackToTop();
+  initEndSequence();
 
   return {
     setReducedMotion(value) {

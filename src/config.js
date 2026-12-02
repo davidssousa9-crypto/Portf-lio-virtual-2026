@@ -194,7 +194,7 @@ export const CONFIG = {
     { id: "emotion", label: "Emoção" },
     { id: "cta", label: "Contato" },
     { id: "brain-section", label: "Cérebro" },
-    { id: "world", label: "Mundo" }
+    { id: "world", label: "Fim" }
   ],
 
   /* ---------- AUDIO ---------- */
@@ -287,8 +287,8 @@ export const CONFIG = {
       lead: "Fotos e registros reunidos em quadros pixelados."
     },
     world: {
-      kicker: "NÍVEL 13 / MUNDO",
-      title: "Vamos construir seu próximo projeto, pixel a pixel."
+      kicker: "NÍVEL 13 / ENCERRAMENTO",
+      title: "Fim do portfólio"
     }
   },
 
