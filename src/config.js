@@ -191,9 +191,9 @@ export const CONFIG = {
     { id: "dna", label: "DNA" },
     { id: "hands", label: "Projetos" },
     { id: "windows", label: "Janelas" },
-    { id: "brain-section", label: "Cérebro" },
     { id: "emotion", label: "Emoção" },
     { id: "cta", label: "Contato" },
+    { id: "brain-section", label: "Cérebro" },
     { id: "world", label: "Mundo" }
   ],
 
@@ -255,13 +255,13 @@ export const CONFIG = {
     dna: {
       kicker: "NÍVEL 06 / SISTEMA",
       title: "História de vida",
-      lead: "Meu nome é David Da Silva Sousa tenho 17 anos e nasci na cidade de Picos Piauí, onde cresci e desenvolvi habilidades. Minha jornada estudantil começa lá no infantil na escola Frei Galvão, até chegar 2018 e eu me adentrar no SESI, desde então venho absorvendo conhecimentos, habilidades e talentos. Minha meta é conseguir ter uma vida financeira estável e bem organizada.",
+      lead: "Meu nome é David Da Silva Sousa tenho 18 anos e nasci na cidade de Picos Piauí, onde cresci e desenvolvi habilidades. Minha jornada estudantil começa lá no infantil na escola Frei Galvão, até chegar 2018 e eu me adentrar no SESI, desde então venho absorvendo conhecimentos, habilidades e talentos. Minha meta é conseguir ter uma vida financeira estável e bem organizada.",
       body: ""
     },
     emotion: {
       kicker: "NÍVEL 07 / EMOÇÃO",
       title: "Referências",
-      lead: "https://www.todamateria.com.br/\nhttps://brasilescola.uol.com.br/\nhttps://chatgpt.com/\nhttps://claude.ai/",
+      lead: "Fontes de pesquisa e ferramentas que apoiaram meus estudos e a construção deste portfólio.",
       body: "Portfólio desenvolvido com conhecimentos aprendidos no curso técnico em informática para a internet."
     },
     hands: {

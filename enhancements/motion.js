@@ -200,7 +200,7 @@ function initMicroInteractions(cleanups) {
     });
   });
 
-  const cards = document.querySelectorAll(".project-card, .palette__block");
+  const cards = document.querySelectorAll(".palette__block");
   cards.forEach((card) => {
     const rotateX = gsap.quickTo(card, "rotationX", { duration: 0.35, ease: "power2.out" });
     const rotateY = gsap.quickTo(card, "rotationY", { duration: 0.35, ease: "power2.out" });

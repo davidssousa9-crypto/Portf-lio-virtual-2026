@@ -156,20 +156,9 @@
 
           <div class="player-card__screen">
             <div class="player-card__portrait">
-              <div class="player-card__photo" id="personalPhoto" role="img" aria-label="Espaço reservado para foto pessoal">
-                <!-- <img src="./img/sua-foto.jpg" alt="Sua foto"> -->
+              <div class="player-card__photo" id="personalPhoto">
+                <img src="./dvd/image.png" alt="Foto de David Da Silva Sousa">
                 <span class="player-card__scanlines" aria-hidden="true"></span>
-                <svg class="player-card__avatar" viewBox="0 0 16 16" width="96" height="96" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
-                  <g fill="currentColor">
-                    <rect x="6" y="1" width="4" height="1"/>
-                    <rect x="5" y="2" width="6" height="1"/>
-                    <rect x="4" y="3" width="8" height="4"/>
-                    <rect x="5" y="7" width="6" height="2"/>
-                    <rect x="3" y="9" width="10" height="4"/>
-                    <rect x="4" y="13" width="8" height="2"/>
-                  </g>
-                </svg>
-                <span class="player-card__photo-placeholder" aria-hidden="true">FOTO</span>
                 <span class="player-card__photo-tag" aria-hidden="true">SCAN_01</span>
               </div>
               <span class="player-card__lvl" aria-label="Nível 18"><span>LVL</span><b>18</b></span>
@@ -587,23 +576,6 @@ Incluir no portfólio escolar: perfil com visão de futuro, mapeamento de compet
       </div>
     </section>
 
-    <!-- ============================== BRAIN ============================== -->
-    <section class="section brain" id="brain-section" aria-labelledby="brainTitle">
-      <div class="wrap brain__inner">
-        <div class="brain__visual" data-reveal>
-          <canvas id="brainCanvas" class="brain-canvas" width="720" height="540" aria-hidden="true"></canvas>
-          <span class="concept-tag">CONCEITO</span>
-        </div>
-        <div class="section-copy" data-reveal style="--delay:120ms">
-          <p class="kicker"><span class="kicker__dot"></span>NÍVEL 09 / CONCEITO</p>
-          <h2 class="display" id="brainTitle">Considerações finais</h2>
-          <p class="lead">Este portfólio reflete todas as atividades desenvolvidas na terceira série, destacando meu progresso e aprendizado. Aprendi conceitos fundamentais e desenvolvi habilidades importantes, como organização e gestão de tempo, essenciais para alcançar resultados melhores nos estudos. Foi uma experiência enriquecedora que reforçou a importância de manter um registro organizado e dedicado ao meu desenvolvimento.
-</p>
-          <p class="body">Agradeço a cada um de vocês que acompanharam minhqa jornada até aqui, foi um grande prazer aprender com profissionais qualificados e desenvolver ainda mais meus conhecimentos e habilidades.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- ============================== EMOTION ============================== -->
     <section class="section emotion" id="emotion" aria-labelledby="emotionTitle">
       <canvas id="emotionCanvas" class="emotion-canvas" width="1440" height="900" aria-hidden="true"></canvas>
@@ -611,10 +583,51 @@ Incluir no portfólio escolar: perfil com visão de futuro, mapeamento de compet
         <div class="section-copy" data-reveal>
           <p class="kicker"><span class="kicker__dot"></span>NÍVEL 07 / EMOÇÃO</p>
           <h2 class="display" id="emotionTitle">Referências</h2>
-          <p class="lead">https://www.todamateria.com.br/
-https://brasilescola.uol.com.br/
-https://chatgpt.com/
-https://claude.ai/</p>
+          <p class="lead">Fontes de pesquisa e ferramentas que apoiaram meus estudos e a construção deste portfólio.</p>
+          <ul class="reference-grid" aria-label="Referências e ferramentas utilizadas">
+            <li>
+              <a class="reference-card" href="https://www.todamateria.com.br/" target="_blank" rel="noopener noreferrer">
+                <span class="reference-card__type">PESQUISA 01</span>
+                <strong>Toda Matéria</strong>
+                <span class="reference-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="reference-card" href="https://brasilescola.uol.com.br/" target="_blank" rel="noopener noreferrer">
+                <span class="reference-card__type">PESQUISA 02</span>
+                <strong>Brasil Escola</strong>
+                <span class="reference-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="reference-card" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+                <span class="reference-card__type">INTELIGÊNCIA ARTIFICIAL</span>
+                <strong>ChatGPT</strong>
+                <span class="reference-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="reference-card" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">
+                <span class="reference-card__type">INTELIGÊNCIA ARTIFICIAL</span>
+                <strong>Claude</strong>
+                <span class="reference-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="reference-card" href="https://opencode.ai/" target="_blank" rel="noopener noreferrer">
+                <span class="reference-card__type">FERRAMENTA DE CÓDIGO</span>
+                <strong>OpenCode</strong>
+                <span class="reference-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="reference-card" href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer">
+                <span class="reference-card__type">FERRAMENTA DE CÓDIGO</span>
+                <strong>GitHub Copilot</strong>
+                <span class="reference-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
           <p class="body">Portfólio desenvolvido com conhecimentos aprendidos no curso técnico em informática para a internet.</p>
         </div>
         <p class="emotion__hint" aria-hidden="true">MOVA O PONTEIRO <span>→</span></p>
@@ -632,6 +645,23 @@ https://claude.ai/</p>
         <p class="lead lead--center">Fotos e registros reunidos em quadros pixelados.</p>
         <a class="pixel-btn pixel-btn--solid pixel-btn--large" href="./anexos.html">Ver anexos <span aria-hidden="true">▶</span></a>
         <p class="cta__meta">26 FOTOS NO ACERVO</p>
+      </div>
+    </section>
+
+    <!-- ============================== BRAIN ============================== -->
+    <section class="section brain" id="brain-section" aria-labelledby="brainTitle">
+      <div class="wrap brain__inner">
+        <div class="brain__visual" data-reveal>
+          <canvas id="brainCanvas" class="brain-canvas" width="720" height="540" aria-hidden="true"></canvas>
+          <span class="concept-tag">CONCEITO</span>
+        </div>
+        <div class="section-copy" data-reveal style="--delay:120ms">
+          <p class="kicker"><span class="kicker__dot"></span>NÍVEL 09 / CONCEITO</p>
+          <h2 class="display" id="brainTitle">Considerações finais</h2>
+          <p class="lead">Este portfólio reflete todas as atividades desenvolvidas na terceira série, destacando meu progresso e aprendizado. Aprendi conceitos fundamentais e desenvolvi habilidades importantes, como organização e gestão de tempo, essenciais para alcançar resultados melhores nos estudos. Foi uma experiência enriquecedora que reforçou a importância de manter um registro organizado e dedicado ao meu desenvolvimento.
+</p>
+          <p class="body">Agradeço a cada um de vocês que acompanharam minhqa jornada até aqui, foi um grande prazer aprender com profissionais qualificados e desenvolver ainda mais meus conhecimentos e habilidades.</p>
+        </div>
       </div>
     </section>
 
