@@ -404,7 +404,7 @@ export function initSections({
   }
 
   /* ----------------------------------------------------------
-     emotion field — hearts + stars react to the pointer
+     emotion field — research constellation reacts to the pointer
      ---------------------------------------------------------- */
   function initEmotion() {
     const section = document.getElementById("emotion");
@@ -419,8 +419,8 @@ export function initSections({
     let dpr = 1;
     let drawn = false;
 
-    const palette = [colors.magenta, colors.red, colors.lime, colors.cyan, colors.yellow, colors.purple];
-    const HEART = ["XX.XX", "XXXXX", "XXXXX", ".XXX.", "..X.."];
+    const palette = [colors.cyan, colors.lime, colors.yellow, colors.purple, colors.magenta];
+    const SPARK = ["..X..", "..X..", "XXXXX", "..X..", "..X.."];
     const STAR = ["..X..", "..X..", "XXXXX", ".XXX.", ".X.X.", "X...X"];
 
     const random = (() => {
@@ -431,12 +431,12 @@ export function initSections({
       };
     })();
 
-    const particles = Array.from({ length: 30 }, (_, index) => ({
+    const particles = Array.from({ length: 26 }, (_, index) => ({
       nx: index % 5 === 0 ? 0.04 + random() * 0.38 : 0.4 + random() * 0.58,
       ny: 0.08 + random() * 0.84,
-      type: index % 4 === 0 ? "star" : "heart",
+      type: index % 3 === 0 ? "spark" : "star",
       color: palette[index % palette.length],
-      size: index % 7 === 0 ? 4 : 2 + Math.floor(random() * 2),
+      size: index % 7 === 0 ? 3 : 2,
       phase: random() * Math.PI * 2,
       speed: 0.4 + random() * 1.1,
       ox: 0,
@@ -463,7 +463,7 @@ export function initSections({
     }
 
     function drawShape(type, x, y, size, color, alpha) {
-      const rows = type === "star" ? STAR : HEART;
+      const rows = type === "star" ? STAR : SPARK;
       ctx.globalAlpha = alpha;
       for (let row = 0; row < rows.length; row += 1) {
         for (let col = 0; col < rows[row].length; col += 1) {
@@ -487,6 +487,8 @@ export function initSections({
 
       const time = reduced ? 0 : now;
 
+      const points = [];
+
       for (const particle of particles) {
         const baseX = particle.nx * w;
         const baseY = particle.ny * h + Math.sin(time / 1100 * particle.speed + particle.phase) * 7;
@@ -506,9 +508,36 @@ export function initSections({
         particle.ox += (targetX - particle.ox) * (reduced ? 1 : 0.16);
         particle.oy += (targetY - particle.oy) * (reduced ? 1 : 0.16);
 
-        const x = Math.round(baseX + particle.ox);
-        const y = Math.round(baseY + particle.oy);
-        drawShape(particle.type, x, y, particle.size, particle.color, 0.56);
+        points.push({
+          particle,
+          x: Math.round(baseX + particle.ox),
+          y: Math.round(baseY + particle.oy)
+        });
+      }
+
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(188, 237, 18, 0.09)";
+      for (let i = 0; i < points.length; i += 1) {
+        for (let j = i + 1; j < points.length; j += 1) {
+          const dx = points[i].x - points[j].x;
+          const dy = points[i].y - points[j].y;
+          if (dx * dx + dy * dy > 19600) continue;
+          ctx.beginPath();
+          ctx.moveTo(points[i].x + 3, points[i].y + 3);
+          ctx.lineTo(points[j].x + 3, points[j].y + 3);
+          ctx.stroke();
+        }
+      }
+
+      for (const point of points) {
+        drawShape(
+          point.particle.type,
+          point.x,
+          point.y,
+          point.particle.size,
+          point.particle.color,
+          0.5
+        );
       }
 
       drawn = true;
